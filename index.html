@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Research Questionnaire - Masaka City</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #2563eb;
+            --background-color: #f8fafc;
+            --card-background: #ffffff;
+            --text-color: #334155;
+            --border-color: #cbd5e1;
+            --success-color: #16a34a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-background);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .notice-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.95rem;
+        }
+
+        .personal-message {
+            margin-top: 10px;
+            font-style: italic;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .admin-box {
+            background-color: #f0fdf4;
+            border: 1px dashed var(--success-color);
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-info {
+            font-size: 0.9rem;
+            color: #166534;
+        }
+
+        fieldset {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background-color: #fff;
+        }
+
+        legend {
+            font-weight: bold;
+            color: var(--primary-color);
+            padding: 0 10px;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group p {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .radio-label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-weight: normal;
+            padding: 6px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .radio-label:hover {
+            background-color: #f1f5f9;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.1);
+            cursor: pointer;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-top: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* Likert Scale Table Styling */
+        .likert-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .likert-table th, .likert-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .likert-table th {
+            background-color: #f1f5f9;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .likert-table td:first-child {
+            text-align: left;
+            font-weight: 500;
+            width: 50%;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .download-btn {
+            background-color: var(--success-color);
+            color: white;
+            font-size: 0.85rem;
+            padding: 8px 16px;
+        }
+
+        .download-btn:hover {
+            background-color: #15803d;
+        }
+
+        .counter-badge {
+            background-color: #dcfce7;
+            color: #15803d;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        /* Responsive adjustments for mobile screens */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            .likert-table, .likert-table thead, .likert-table tbody, .likert-table th, .likert-table td, .likert-table tr {
+                display: block;
+            }
+            .likert-table thead {
+                display: none;
+            }
+            .likert-table tr {
+                margin-bottom: 20px;
+                border: 1px solid var(--border-color);
+                background: #f8fafc;
+                padding: 10px;
+                border-radius: 6px;
+            }
+            .likert-table td:first-child {
+                width: 100%;
+                font-weight: bold;
+                border: none;
+                padding-bottom: 10px;
+                background: transparent;
+            }
+            .likert-table td:not(:first-child) {
+                display: inline-block;
+                width: 16%;
+                border: none;
+                text-align: center;
+                padding: 5px 0;
+            }
+            .likert-table td:not(:first-child)::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.75rem;
+                color: #64748b;
+                margin-bottom: 4px;
+                font-weight: bold;
+            }
+            .admin-box {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Student Research Questionnaire</h1>
+    <h2>Topic: The Impact of Sports and Games Towards Students' Careers in Selected Secondary Schools in Masaka City</h2>
+
+    <div class="admin-box">
+        <div class="admin-info">
+            <strong>Research Dashboard (Supervisor/Student):</strong> <br>
+            Current Saved Responses: <span id="responseCounter" class="counter-badge">0</span> / 100 Required
+        </div>
+        <button type="button" class="btn download-btn" id="downloadDataBtn">Export Excel/CSV Data</button>
+    </div>
+
+    <div class="notice-box">
+        <strong>Ethical Notice to Participants:</strong> This survey is strictly for academic research purposes. Your participation is completely voluntary, and you may withdraw at any time. <strong>Anonymity is guaranteed:</strong> do not write your name anywhere on this form. Your responses will be kept strictly confidential.
+        <div class="personal-message">"Please help me answer. Thank you by KABUGO DAMASCUS"</div>
+    </div>
+
+    <form id="questionnaireForm">
+        
+        <fieldset>
+            <legend>Section A: Demographics & Level of Participation</legend>
+            
+            <div class="form-group">
+                <p>1. What is your gender?</p>
+                <label class="radio-label"><input type="radio" name="Gender" value="Male" required> Male</label>
+                <label class="radio-label"><input type="radio" name="Gender" value="Female"> Female</label>
+            </div>
+
+            <div class="form-group">
+                <p>2. Which school do you attend?</p>
+                <label class="radio-label"><input type="radio" name="School" value="Masaka Secondary School" required> Masaka Secondary School</label>
+                <label class="radio-label"><input type="radio" name="School" value="Blessed Sacrament Kimaanya"> Blessed Sacrament Kimaanya</label>
+                <label class="radio-label"><input type="radio" name="School" value="St. Henry's College Kitovu"> St. Henry's College Kitovu</label>
+            </div>
+
+            <div class="form-group">
+                <p>3. What is your current academic level?</p>
+                <label class="radio-label"><input type="radio" name="Academic_Level" value="O-Level" required> Ordinary Level (O-Level / S.1–S.4)</label>
+                <label class="radio-label"><input type="radio" name="Academic_Level" value="A-Level"> Advanced Level (A-Level / S.5–S.6)</label>
+            </div>
+
+            <div class="form-group">
+                <p>4. How would you describe your level of involvement in sports and games (e.g., football, netball, handball)?</p>
+                <label class="radio-label"><input type="radio" name="Sports_Involvement" value="Active Student-Athlete" required> <strong>Active Student-Athlete:</strong> I represent my school/house in competitive sports teams.</label>
+                <label class="radio-label"><input type="radio" name="Sports_Involvement" value="Recreational Participant"> <strong>Recreational Participant:</strong> I play sports occasionally for leisure, fitness, or fun.</label>
+                <label class="radio-label"><input type="radio" name="Sports_Involvement" value="Non-Participant"> <strong>Non-Participant:</strong> I do not participate in sports at all.</label>
+            </div>
+
+            <div class="form-group">
+                <p>5. Do you currently hold, or have you ever held, a leadership position in sports (e.g., Team Captain, Games Prefect, Sports Representative)?</p>
+                <label class="radio-label"><input type="radio" name="Sports_Leader" value="Yes" required> Yes</label>
+                <label class="radio-label"><input type="radio" name="Sports_Leader" value="No"> No</label>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Section B: Skill Acquisition & Personal Development</legend>
+            <p style="font-size: 0.95rem; color:#64748b; margin-bottom: 15px;">Please select your level of agreement: (SD = Strongly Disagree, D = Disagree, N = Neutral, A = Agree, SA = Strongly Agree)</p>
+            
+            <table class="likert-table">
+                <thead>
+                    <tr>
+                        <th>Statement</th>
+                        <th>SD</th>
+                        <th>D</th>
+                        <th>N</th>
+                        <th>A</th>
+                        <th>SA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Participating in sports has significantly built my self-confidence to take up management or administrative roles in the future.</td>
+                        <td data-label="SD"><input type="radio" name="Skill_Confidence_Mgmt" value="SD" required></td>
+                        <td data-label="D"><input type="radio" name="Skill_Confidence_Mgmt" value="D"></td>
+                        <td data-label="N"><input type="radio" name="Skill_Confidence_Mgmt" value="N"></td>
+                        <td data-label="A"><input type="radio" name="Skill_Confidence_Mgmt" value="A"></td>
+                        <td data-label="SA"><input type="radio" name="Skill_Confidence_Mgmt" value="SA"></td>
+                    </tr>
+                    <tr>
+                        <td>Acting as a sports leader/captain has taught me how to manage group conflicts and make decisions under pressure.</td>
+                        <td data-label="SD"><input type="radio" name="Skill_Conflict_Decision" value="SD" required></td>
+                        <td data-label="D"><input type="radio" name="Skill_Conflict_Decision" value="D"></td>
+                        <td data-label="N"><input type="radio" name="Skill_Conflict_Decision" value="N"></td>
+                        <td data-label="A"><input type="radio" name="Skill_Conflict_Decision" value="A"></td>
+                        <td data-label="SA"><input type="radio" name="Skill_Conflict_Decision" value="SA"></td>
+                    </tr>
+                    <tr>
+                        <td>Team sports have made me more effective at collaborating and communicating with peers during group tasks.</td>
+                        <td data-label="SD"><input type="radio" name="Skill_Team_Collaboration" value="SD" required></td>
+                        <td data-label="D"><input type="radio" name="Skill_Team_Collaboration" value="D"></td>
+                        <td data-label="N"><input type="radio" name="Skill_Team_Collaboration" value="N"></td>
+                        <td data-label="A"><input type="radio" name="Skill_Team_Collaboration" value="A"></td>
+                        <td data-label="SA"><input type="radio" name="Skill_Team_Collaboration" value="SA"></td>
+                    </tr>
+                    <tr>
+                        <td>Balancing a rigorous sports training schedule with full UNEB-aligned classes has improved my ability to manage time effectively.</td>
+                        <td data-label="SD"><input type="radio" name="Skill_Time_Management" value="SD" required></td>
+                        <td data-label="D"><input type="radio" name="Skill_Time_Management" value="D"></td>
+                        <td data-label="N"><input type="radio" name="Skill_Time_Management" value="N"></td>
+                        <td data-label="A"><input type="radio" name="Skill_Time_Management" value="A"></td>
+                        <td data-label="SA"><input type="radio" name="Skill_Time_Management" value="SA"></td>
+                    </tr>
+                    <tr>
+                        <td>Experiencing defeats or setbacks on the sports field has taught me how to bounce back, analyze mistakes, and stay resilient ("grit").</td>
+                        <td data-label="SD"><input type="radio" name="Skill_Resilience_Grit" value="SD" required></td>
+                        <td data-label="D"><input type="radio" name="Skill_Resilience_Grit" value="D"></td>
+                        <td data-label="N"><input type="radio" name="Skill_Resilience_Grit" value="N"></td>
+                        <td data-label="A"><input type="radio" name="Skill_Resilience_Grit" value="A"></td>
+                        <td data-label="SA"><input type="radio" name="Skill_Resilience_Grit" value="SA"></td>
+                    </tr>
+                    <tr>
+                        <td>The strict discipline required to stay on a sports team helps me set clearer academic and professional goals.</td>
+                        <td data-label="SD"><input type="radio" name="Skill_Goal_Setting" value="SD" required></td>
+                        <td data-label="D"><input type="radio" name="Skill_Goal_Setting" value="D"></td>
+                        <td data-label="N"><input type="radio" name="Skill_Goal_Setting" value="N"></td>
+                        <td data-label="A"><input type="radio" name="Skill_Goal_Setting" value="A"></td>
+                        <td data-label="SA"><input type="radio" name="Skill_Goal_Setting" value="SA"></td>
+                    </tr>
+                    <tr>
+                        <td>Playing games serves as a vital buffer against stress and anxiety during national examination seasons (UCE/UACE).</td>
+                        <td data-label="SD"><input type="radio" name="Skill_Stress_Buffer" value="SD" required></td>
+                        <td data-label="D"><input type="radio" name="Skill_Stress_Buffer" value="D"></td>
+                        <td data-label="N"><input type="radio" name="Skill_Stress_Buffer" value="N"></td>
+                        <td data-label="A"><input type="radio" name="Skill_Stress_Buffer" value="A"></td>
+                        <td data-label="SA"><input type="radio" name="Skill_Stress_Buffer" value="SA"></td>
+                    </tr>
+                    <tr>
+                        <td>Participating in sports makes me feel a stronger sense of belonging and commitment to my school, reducing my desire to drop out.</td>
+                        <td data-label="SD"><input type="radio" name="Skill_School_Belonging" value="SD" required></td>
+                        <td data-label="D"><input type="radio" name="Skill_School_Belonging" value="D"></td>
+                        <td data-label="N"><input type="radio" name="Skill_School_Belonging" value="N"></td>
+                        <td data-label="A"><input type="radio" name="Skill_School_Belonging" value="A"></td>
+                        <td data-label="SA"><input type="radio" name="Skill_School_Belonging" value="SA"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <fieldset>
+            <legend>Section C: Career Intentions & Academic Aspirations</legend>
+
+            <div class="form-group">
+                <p>1. What is your primary intended career path after completing your education? (Select one)</p>
+                <label class="radio-label"><input type="radio" name="Career_Path" value="Professional Sports Sector" required> <strong>Professional Sports Sector:</strong> (e.g., Professional Athlete, Coach, Sports Manager, Scout)</label>
+                <label class="radio-label"><input type="radio" name="Career_Path" value="Corporate / Corporate-Technical Sector"> <strong>Corporate / Corporate-Technical Sector:</strong> (e.g., Business Administrator, Banker, Accountant, Lawyer)</label>
+                <label class="radio-label"><input type="radio" name="Career_Path" value="Technical / Vocational Sector"> <strong>Technical / Vocational Sector:</strong> (e.g., Sports facility management, Jersey production, Turf maintenance)</label>
+                <label class="radio-label"><input type="radio" name="Career_Path" value="Public / National Security Sector"> <strong>Public / National Security Sector:</strong> (e.g., Police, Military, Prisons Forces)</label>
+                <label class="radio-label"><input type="radio" name="Career_Path" value="Other"> Other (Please specify below)</label>
+                <input type="text" id="career_other_text" name="Career_Path_Other" placeholder="If 'Other', please clarify here...">
+            </div>
+
+            <div class="form-group">
+                <p>2. To what extent do you believe your sports experience has influenced your career choice?</p>
+                <label class="radio-label"><input type="radio" name="Sports_Influence_Level" value="To a great extent" required> To a great extent</label>
+                <label class="radio-label"><input type="radio" name="Sports_Influence_Level" value="To a moderate extent"> To a moderate extent</label>
+                <label class="radio-label"><input type="radio" name="Sports_Influence_Level" value="To a small extent"> To a small extent</label>
+                <label class="radio-label"><input type="radio" name="Sports_Influence_Level" value="Not at all"> Not at all</label>
+            </div>
+
+            <div class="form-group">
+                <p>3. Do you intend to use your athletic excellence as a "financial vehicle" (sports scholarship) to fund your university or tertiary education?</p>
+                <label class="radio-label"><input type="radio" name="Financial_Vehicle" value="Yes" required> Yes, this is an essential part of my financial plan for higher education.</label>
+                <label class="radio-label"><input type="radio" name="Financial_Vehicle" value="Maybe"> Maybe, if the opportunity presents itself.</label>
+                <label class="radio-label"><input type="radio" name="Financial_Vehicle" value="No"> No, I will rely strictly on academic performance or private funding.</label>
+            </div>
+
+            <div class="form-group">
+                <p>4. Which of the following models do you feel best describes your school experience?</p>
+                <label class="radio-label"><input type="radio" name="Theoretical_Model" value="Zero-Sum Model" required> <strong>The Zero-Sum Model (Coleman, 1961):</strong> Sports are a distraction. Every hour I spend on the pitch is time "stolen" from my serious academic grades.</label>
+                <label class="radio-label"><input type="radio" name="Theoretical_Model" value="Identification-Commitment Model"> <strong>The Identification-Commitment Model (Marsh, 1993):</strong> Sports are a skill incubator. Being an athlete gives me a competitive edge, keeps me focused, and makes me a harder worker in school.</label>
+            </div>
+
+            <div class="form-group">
+                <p>5. In your view, what is the biggest barrier preventing student-athletes in Masaka City from achieving their long-term career goals in sports?</p>
+                <label class="radio-label"><input type="radio" name="Main_Barrier" value="The Infrastructure Gap" required> <strong>The Infrastructure Gap:</strong> Poor quality, sub-standard school pitches and equipment.</label>
+                <label class="radio-label"><input type="radio" name="Main_Barrier" value="Cultural Bias"> <strong>Cultural Bias:</strong> Stigma from parents who think sports undermine "serious" subjects like Math and Chemistry.</label>
+                <label class="radio-label"><input type="radio" name="Main_Barrier" value="Gender Barriers"> <strong>Gender Barriers:</strong> Lack of professional leagues or post-graduation employment opportunities for female athletes.</label>
+                <label class="radio-label"><input type="radio" name="Main_Barrier" value="None"> None of the above.</label>
+            </div>
+        </fieldset>
+
+        <button type="submit" class="btn submit-btn">Submit Questionnaire</button>
+    </form>
+</div>
+
+<script>
+    // Initialize array to hold database records across sessions in LocalStorage
+    let databaseKey = "masaka_sports_research_data";
+    let savedResponses = JSON.parse(localStorage.getItem(databaseKey)) || [];
+
+    // Update UI on load
+    updateCounter();
+
+    // Monitor Form Submission
+    document.getElementById('questionnaireForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const entry = Object.fromEntries(formData.entries());
+        
+        // Add timestamp indicator to distinguish separate data records cleanly
+        entry.Submission_Timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+        
+        // Save back into local browser memory storage matrix
+        savedResponses.push(entry);
+        localStorage.setItem(databaseKey, JSON.stringify(savedResponses));
+        
+        // Update interface tracking counters
+        updateCounter();
+        
+        alert('Thank you! Your survey responses have been captured and saved securely to the local dataset.');
+        
+        // Reset form controls completely for next entry loop
+        this.reset();
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+
+    function updateCounter() {
+        document.getElementById('responseCounter').textContent = savedResponses.length;
+    }
+
+    // Export Engine to generate clean Excel/CSV structural tables
+    document.getElementById('downloadDataBtn').addEventListener('click', function() {
+        if (savedResponses.length === 0) {
+            alert('There are currently no survey entries saved to extract. Please submit some questionnaire passes first.');
+            return;
+        }
+
+        // Gather all header names dynamically from entry paths
+        let baseHeaders = Object.keys(savedResponses[0]);
+        
+        // Construct standard CSV formatted table structure lines array
+        let csvLines = [];
+        csvLines.push(baseHeaders.join(',')); // Headers row configuration
+
+        savedResponses.forEach(item => {
+            let escapeMappedRow = baseHeaders.map(headerKey => {
+                let cellValue = item[headerKey] || '';
+                // Sanitize string text delimiters to completely prevent broken CSV tables in Excel
+                let stringified = cellValue.toString().replace(/"/g, '""');
+                return stringified.includes(',') || stringified.includes('\n') ? `"${stringified}"` : stringified;
+            });
+            csvLines.push(escapeMappedRow.join(','));
+        });
+
+        let csvBlobContent = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        let temporalDownloadAnchor = document.createElement('a');
+        let dataUrlLink = URL.createObjectURL(csvBlobContent);
+        
+        temporalDownloadAnchor.href = dataUrlLink;
+        temporalDownloadAnchor.setAttribute('download', 'Masaka_City_Sports_Survey_Data.csv');
+        document.body.appendChild(temporalDownloadAnchor);
+        temporalDownloadAnchor.click();
+        document.body.removeChild(temporalDownloadAnchor);
+    });
+</script>
+
+</body>
+</html>
